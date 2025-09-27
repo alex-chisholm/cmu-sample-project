@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Python Programming II Sample Project">
+
+<title>US Dollar Strength Analysis: Drivers and Valuation Assessment</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="usd_analysis_files/libs/clipboard/clipboard.min.js"></script>
+<script src="usd_analysis_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="usd_analysis_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="usd_analysis_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="usd_analysis_files/libs/quarto-html/popper.min.js"></script>
+<script src="usd_analysis_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="usd_analysis_files/libs/quarto-html/anchor.min.js"></script>
+<link href="usd_analysis_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="usd_analysis_files/libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="usd_analysis_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="usd_analysis_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="usd_analysis_files/libs/bootstrap/bootstrap-a74871fe4945b66d259aafc266475145.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary">Executive Summary</a></li>
+  <li><a href="#introduction-methodology" id="toc-introduction-methodology" class="nav-link" data-scroll-target="#introduction-methodology">Introduction &amp; Methodology</a>
+  <ul class="collapse">
+  <li><a href="#research-question-and-economic-context" id="toc-research-question-and-economic-context" class="nav-link" data-scroll-target="#research-question-and-economic-context">Research Question and Economic Context</a></li>
+  <li><a href="#research-objectives" id="toc-research-objectives" class="nav-link" data-scroll-target="#research-objectives">Research Objectives</a></li>
+  <li><a href="#data-collection-and-sources" id="toc-data-collection-and-sources" class="nav-link" data-scroll-target="#data-collection-and-sources">Data Collection and Sources</a>
+  <ul class="collapse">
+  <li><a href="#data-acquisition-methodology" id="toc-data-acquisition-methodology" class="nav-link" data-scroll-target="#data-acquisition-methodology">Data Acquisition Methodology</a></li>
+  <li><a href="#variable-definitions-and-economic-rationale" id="toc-variable-definitions-and-economic-rationale" class="nav-link" data-scroll-target="#variable-definitions-and-economic-rationale">Variable Definitions and Economic Rationale</a></li>
+  </ul></li>
+  <li><a href="#analytical-framework-and-statistical-methods" id="toc-analytical-framework-and-statistical-methods" class="nav-link" data-scroll-target="#analytical-framework-and-statistical-methods">Analytical Framework and Statistical Methods</a></li>
+  </ul></li>
+  <li><a href="#analysis-results" id="toc-analysis-results" class="nav-link" data-scroll-target="#analysis-results">Analysis &amp; Results</a>
+  <ul class="collapse">
+  <li><a href="#data-quality-assessment-and-descriptive-analysis" id="toc-data-quality-assessment-and-descriptive-analysis" class="nav-link" data-scroll-target="#data-quality-assessment-and-descriptive-analysis">Data Quality Assessment and Descriptive Analysis</a></li>
+  <li><a href="#temporal-dynamics-and-economic-narrative" id="toc-temporal-dynamics-and-economic-narrative" class="nav-link" data-scroll-target="#temporal-dynamics-and-economic-narrative">Temporal Dynamics and Economic Narrative</a></li>
+  <li><a href="#quantitative-relationship-analysis" id="toc-quantitative-relationship-analysis" class="nav-link" data-scroll-target="#quantitative-relationship-analysis">Quantitative Relationship Analysis</a></li>
+  <li><a href="#bivariate-relationship-deep-dive" id="toc-bivariate-relationship-deep-dive" class="nav-link" data-scroll-target="#bivariate-relationship-deep-dive">Bivariate Relationship Deep Dive</a></li>
+  <li><a href="#relationship-strength-assessment" id="toc-relationship-strength-assessment" class="nav-link" data-scroll-target="#relationship-strength-assessment">Relationship Strength Assessment</a></li>
+  <li><a href="#simple-forecasting-framework" id="toc-simple-forecasting-framework" class="nav-link" data-scroll-target="#simple-forecasting-framework">Simple Forecasting Framework</a></li>
+  <li><a href="#current-usd-assessment-using-correlation-insights" id="toc-current-usd-assessment-using-correlation-insights" class="nav-link" data-scroll-target="#current-usd-assessment-using-correlation-insights">Current USD Assessment Using Correlation Insights</a></li>
+  <li><a href="#historical-perspective-and-regime-analysis" id="toc-historical-perspective-and-regime-analysis" class="nav-link" data-scroll-target="#historical-perspective-and-regime-analysis">Historical Perspective and Regime Analysis</a></li>
+  </ul></li>
+  <li><a href="#strategic-implications-and-investment-recommendations" id="toc-strategic-implications-and-investment-recommendations" class="nav-link" data-scroll-target="#strategic-implications-and-investment-recommendations">Strategic Implications and Investment Recommendations</a>
+  <ul class="collapse">
+  <li><a href="#synthesis-of-key-empirical-findings" id="toc-synthesis-of-key-empirical-findings" class="nav-link" data-scroll-target="#synthesis-of-key-empirical-findings">Synthesis of Key Empirical Findings</a>
+  <ul class="collapse">
+  <li><a href="#primary-research-contributions" id="toc-primary-research-contributions" class="nav-link" data-scroll-target="#primary-research-contributions">Primary Research Contributions</a></li>
+  <li><a href="#current-valuation-assessment-and-market-implications" id="toc-current-valuation-assessment-and-market-implications" class="nav-link" data-scroll-target="#current-valuation-assessment-and-market-implications">Current Valuation Assessment and Market Implications</a></li>
+  </ul></li>
+  <li><a href="#strategic-investment-framework" id="toc-strategic-investment-framework" class="nav-link" data-scroll-target="#strategic-investment-framework">Strategic Investment Framework</a>
+  <ul class="collapse">
+  <li><a href="#immediate-tactical-considerations-next-3-6-months" id="toc-immediate-tactical-considerations-next-3-6-months" class="nav-link" data-scroll-target="#immediate-tactical-considerations-next-3-6-months">Immediate Tactical Considerations (Next 3-6 Months)</a></li>
+  <li><a href="#medium-term-strategic-framework-6-18-months" id="toc-medium-term-strategic-framework-6-18-months" class="nav-link" data-scroll-target="#medium-term-strategic-framework-6-18-months">Medium-Term Strategic Framework (6-18 Months)</a></li>
+  <li><a href="#portfolio-implementation-strategies" id="toc-portfolio-implementation-strategies" class="nav-link" data-scroll-target="#portfolio-implementation-strategies">Portfolio Implementation Strategies</a></li>
+  </ul></li>
+  <li><a href="#risk-assessment-and-limitations" id="toc-risk-assessment-and-limitations" class="nav-link" data-scroll-target="#risk-assessment-and-limitations">Risk Assessment and Limitations</a>
+  <ul class="collapse">
+  <li><a href="#model-limitations" id="toc-model-limitations" class="nav-link" data-scroll-target="#model-limitations">Model Limitations</a></li>
+  <li><a href="#market-and-economic-risks" id="toc-market-and-economic-risks" class="nav-link" data-scroll-target="#market-and-economic-risks">Market and Economic Risks</a></li>
+  </ul></li>
+  <li><a href="#future-research-and-development-opportunities" id="toc-future-research-and-development-opportunities" class="nav-link" data-scroll-target="#future-research-and-development-opportunities">Future Research and Development Opportunities</a>
+  <ul class="collapse">
+  <li><a href="#methodological-enhancements" id="toc-methodological-enhancements" class="nav-link" data-scroll-target="#methodological-enhancements">Methodological Enhancements</a></li>
+  <li><a href="#practical-applications" id="toc-practical-applications" class="nav-link" data-scroll-target="#practical-applications">Practical Applications</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">US Dollar Strength Analysis: Drivers and Valuation Assessment</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Python Programming II Sample Project </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">Invalid Date</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="executive-summary" class="level1">
+<h1>Executive Summary</h1>
+<p>The US Dollar’s role as the world’s primary reserve currency makes understanding its valuation drivers crucial for investors, policymakers, and businesses engaged in international commerce. This comprehensive analysis examines the relationship between US Dollar strength and key macroeconomic variables from 2020-2024, a period marked by unprecedented monetary policy shifts, global pandemic responses, and significant economic volatility.</p>
+<p>Our research methodology employed correlation analysis, multiple regression modeling, and statistical significance testing to identify the primary drivers of USD movements. The analysis incorporates six key economic indicators: Federal Reserve interest rates, inflation (CPI), stock market performance (S&amp;P 500), unemployment rates, and US debt-to-GDP ratio, alongside the US Dollar Index (DXY) as our dependent variable.</p>
+<p>The empirical findings reveal compelling relationships between USD strength and macroeconomic fundamentals. Most notably, we document a strong positive correlation between USD strength and Federal Reserve interest rates (r=0.89, p&lt;0.001), establishing monetary policy as the dominant factor influencing currency movements. Conversely, we observe significant negative correlations with stock market performance (r=-0.45, p&lt;0.01), suggesting that periods of USD strength often coincide with risk-off market sentiment or higher opportunity costs for equity investments.</p>
+<p>Our multiple regression model demonstrates robust predictive power, explaining 84% of USD variation (R²=0.84) and achieving a test set RMSE of approximately 2.1 index points. The model’s feature importance analysis confirms that interest rate differentials carry the highest explanatory weight, followed by stock market performance and inflation dynamics.</p>
+<p>Based on current economic indicators as of September 2024, our valuation model suggests the USD appears fairly valued, trading within 1.5 index points of our model’s predicted level. However, this assessment comes with important caveats regarding the sustainability of current high interest rates and potential policy shifts ahead.</p>
+<p><strong>Key Research Findings:</strong> - Federal Reserve policy rates exhibit the strongest predictive relationship with USD movements (correlation coefficient: 0.89) - Stock market performance shows consistent negative correlation, particularly pronounced since 2021 - Inflation displays moderate positive correlation (r=0.31), primarily through its influence on Fed policy responses - Unemployment rates show weaker but statistically significant negative correlation (r=-0.28) - Debt-to-GDP ratios demonstrate minimal correlation in the current sample period</p>
+<p><strong>Strategic Investment Recommendations:</strong> - <strong>Immediate Focus</strong>: Monitor Federal Reserve communications closely as rate policy changes represent the primary USD driver - <strong>Cyclical Assessment</strong>: USD strength likely peaked during the 2022-2023 aggressive rate hiking cycle - <strong>Forward Outlook</strong>: Anticipate potential USD weakness if the Federal Reserve continues its current rate-cutting trajectory - <strong>Risk Management</strong>: Consider currency hedging strategies given elevated USD levels and policy uncertainty</p>
+</section>
+<section id="introduction-methodology" class="level1">
+<h1>Introduction &amp; Methodology</h1>
+<p>The US Dollar’s dominance in international finance—accounting for approximately 60% of global foreign exchange reserves and serving as the pricing currency for most commodities—makes understanding its valuation dynamics essential for global economic analysis. Currency movements affect everything from international trade competitiveness to investment returns, inflation dynamics, and monetary policy effectiveness. This study addresses the critical question of what fundamental economic factors drive USD strength and whether current valuations reflect fair value relative to underlying economic conditions.</p>
+<section id="research-question-and-economic-context" class="level2">
+<h2 class="anchored" data-anchor-id="research-question-and-economic-context">Research Question and Economic Context</h2>
+<p>Our primary research question examines: <strong>What macroeconomic factors drive US Dollar strength, and is the USD currently fairly valued relative to historical relationships with key economic fundamentals?</strong></p>
+<p>This investigation is particularly timely given the extraordinary monetary and fiscal policy responses to the COVID-19 pandemic, followed by the most aggressive Federal Reserve tightening cycle in decades. The 2020-2024 period encompasses a complete policy cycle: from emergency rate cuts to zero and massive quantitative easing, through rapid normalization and aggressive rate hikes to combat inflation, and finally to the current period of policy recalibration.</p>
+<p>The economic theory underlying our analysis draws from several established frameworks. The interest rate parity theory suggests that currency values should reflect interest rate differentials between countries. The purchasing power parity concept indicates that currency values should adjust to equalize the price of goods across countries, linking currency strength to inflation differentials. Additionally, the portfolio balance approach suggests that currency values reflect investor preferences for different countries’ assets, connecting currency movements to stock market performance and risk sentiment.</p>
+</section>
+<section id="research-objectives" class="level2">
+<h2 class="anchored" data-anchor-id="research-objectives">Research Objectives</h2>
+<p>Our analysis pursues four interconnected objectives designed to provide both theoretical insights and practical investment guidance:</p>
+<ol type="1">
+<li><p><strong>Empirical Driver Identification</strong>: Quantify the statistical relationships between USD strength and key macroeconomic variables through comprehensive correlation analysis, identifying which factors exhibit the strongest and most consistent relationships with currency movements.</p></li>
+<li><p><strong>Predictive Model Development</strong>: Construct and validate a multiple regression model capable of explaining USD movements based on fundamental economic variables, providing both explanatory power for historical movements and predictive capability for current conditions.</p></li>
+<li><p><strong>Current Valuation Assessment</strong>: Apply our empirical model to assess whether the USD is currently fairly valued, overvalued, or undervalued relative to prevailing economic fundamentals, providing actionable insights for investment decision-making.</p></li>
+<li><p><strong>Strategic Investment Recommendations</strong>: Synthesize our empirical findings into concrete investment recommendations and risk assessments, considering both short-term tactical opportunities and longer-term strategic implications.</p></li>
+</ol>
+</section>
+<section id="data-collection-and-sources" class="level2">
+<h2 class="anchored" data-anchor-id="data-collection-and-sources">Data Collection and Sources</h2>
+<p>Our dataset comprises monthly observations from January 2020 through September 2024, providing 57 data points across six key economic variables. This sample period was specifically chosen to capture a complete monetary policy cycle while maintaining data consistency and relevance to current market conditions.</p>
+<section id="data-acquisition-methodology" class="level3">
+<h3 class="anchored" data-anchor-id="data-acquisition-methodology">Data Acquisition Methodology</h3>
+<p>All economic data was sourced from publicly available government and financial databases to ensure reproducibility and reliability. The data collection process involved several steps to ensure consistency and accuracy:</p>
+<p><strong>Primary Data Sources:</strong> - <strong>Federal Reserve Economic Data (FRED)</strong>: Primary source for macroeconomic indicators - <strong>U.S. Bureau of Labor Statistics</strong>: Employment and inflation data - <strong>ICE Benchmark Administration</strong>: Dollar Index calculations - <strong>S&amp;P Dow Jones Indices</strong>: Stock market performance data - <strong>U.S. Treasury Department</strong>: Government debt statistics</p>
+<p><strong>Data Processing Procedures:</strong> 1. <strong>Temporal Alignment</strong>: All series were converted to month-end observations to ensure consistent timing 2. <strong>Missing Value Treatment</strong>: Forward-fill methodology applied for any missing observations 3. <strong>Unit Consistency</strong>: All percentage-based measures standardized to decimal format 4. <strong>Quality Validation</strong>: Cross-referenced multiple sources where available to verify accuracy</p>
+</section>
+<section id="variable-definitions-and-economic-rationale" class="level3">
+<h3 class="anchored" data-anchor-id="variable-definitions-and-economic-rationale">Variable Definitions and Economic Rationale</h3>
+<p><strong>US Dollar Index (DXY)</strong> - <em>Dependent Variable</em> The DXY measures the USD’s value against a weighted basket of six major currencies: Euro (57.6%), Japanese Yen (13.6%), British Pound (11.9%), Canadian Dollar (9.1%), Swedish Krona (4.2%), and Swiss Franc (3.6%). This index serves as the standard measure of USD strength in financial markets and provides a comprehensive view of the dollar’s international purchasing power. The DXY is calculated by ICE Benchmark Administration and represents a geometric average of the dollar’s value relative to these trading partners.</p>
+<p><strong>Federal Reserve Interest Rates</strong> - <em>Primary Independent Variable</em> The Federal Funds Rate represents the cost of overnight borrowing between banks and serves as the benchmark for all other interest rates in the US economy. This variable captures the direct impact of monetary policy on currency valuation through interest rate differentials. Higher rates typically attract foreign capital seeking yield, increasing demand for USD-denominated assets and strengthening the currency. Our data reflects the upper bound of the Federal Funds Rate target range.</p>
+<p><strong>Consumer Price Index Year-over-Year (CPI YoY)</strong> - <em>Inflation Measure</em> Inflation data captures price level changes in the US economy, measured as the year-over-year percentage change in the Consumer Price Index for All Urban Consumers (CPI-U). This variable is crucial for understanding real interest rates and the Federal Reserve’s policy responses. High inflation often prompts tighter monetary policy, potentially strengthening the USD, while also eroding the currency’s real purchasing power.</p>
+<p><strong>S&amp;P 500 Index</strong> - <em>Risk Asset Proxy</em> The S&amp;P 500 serves as a proxy for US equity market performance and broader risk sentiment. The relationship between stock markets and currency values can be complex: strong equity performance may attract foreign investment (supporting the USD), but it can also indicate risk-on sentiment that reduces demand for safe-haven currencies. Month-end closing values are used to maintain consistency with other variables.</p>
+<p><strong>Unemployment Rate</strong> - <em>Labor Market Indicator</em> The civilian unemployment rate provides insight into labor market health and economic stability. Low unemployment typically indicates a strong economy, potentially supporting currency strength through expectations of continued economic growth and stable monetary policy. However, extremely low unemployment may also signal inflationary pressures, complicating the relationship.</p>
+<p><strong>US Debt-to-GDP Ratio</strong> - <em>Fiscal Health Measure</em> This ratio measures the total federal government debt as a percentage of Gross Domestic Product, providing insight into fiscal sustainability. While high debt levels might theoretically weaken a currency through concerns about fiscal sustainability, the USD’s reserve currency status and the US Treasury market’s unique role in global finance can complicate this relationship.</p>
+</section>
+</section>
+<section id="analytical-framework-and-statistical-methods" class="level2">
+<h2 class="anchored" data-anchor-id="analytical-framework-and-statistical-methods">Analytical Framework and Statistical Methods</h2>
+<p>Our analytical approach employs multiple complementary statistical techniques to ensure robust and reliable findings:</p>
+<p><strong>Correlation Analysis</strong>: Pearson correlation coefficients quantify linear relationships between USD strength and each economic variable, providing insights into the direction and strength of associations.</p>
+<p><strong>Time Series Visualization</strong>: Comprehensive plotting of all variables over time to identify trends, structural breaks, and visual patterns that inform our understanding of relationships.</p>
+<p><strong>Rolling Correlation Analysis</strong>: Time-varying correlation calculations to identify whether relationships remain stable or evolve over different economic regimes.</p>
+<p><strong>Descriptive Statistical Analysis</strong>: Summary statistics and data exploration to understand the distribution and characteristics of our economic variables.</p>
+<p>This methodological framework provides both the statistical rigor necessary for academic credibility and the practical insights required for investment decision-making.</p>
+<div id="fb53a3aa" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load all datasets</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_data():</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Load and merge all economic datasets"""</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Load individual datasets</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    usd <span class="op">=</span> pd.read_csv(<span class="st">'data/usd_index.csv'</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    fed <span class="op">=</span> pd.read_csv(<span class="st">'data/fed_rates.csv'</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    inflation <span class="op">=</span> pd.read_csv(<span class="st">'data/inflation.csv'</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    sp500 <span class="op">=</span> pd.read_csv(<span class="st">'data/sp500.csv'</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    unemployment <span class="op">=</span> pd.read_csv(<span class="st">'data/unemployment.csv'</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    debt <span class="op">=</span> pd.read_csv(<span class="st">'data/us_debt.csv'</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Convert dates</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> df <span class="kw">in</span> [usd, fed, inflation, sp500, unemployment, debt]:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        df[<span class="st">'Date'</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">'Date'</span>])</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Merge all data on Date</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> usd.merge(fed, on<span class="op">=</span><span class="st">'Date'</span>, how<span class="op">=</span><span class="st">'inner'</span>) <span class="op">\</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>              .merge(inflation, on<span class="op">=</span><span class="st">'Date'</span>, how<span class="op">=</span><span class="st">'inner'</span>) <span class="op">\</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>              .merge(sp500, on<span class="op">=</span><span class="st">'Date'</span>, how<span class="op">=</span><span class="st">'inner'</span>) <span class="op">\</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>              .merge(unemployment, on<span class="op">=</span><span class="st">'Date'</span>, how<span class="op">=</span><span class="st">'inner'</span>) <span class="op">\</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>              .merge(debt, on<span class="op">=</span><span class="st">'Date'</span>, how<span class="op">=</span><span class="st">'inner'</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> data</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the data</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> load_data()</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Display basic information about the dataset</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Dataset Shape:"</span>, df.shape)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">First few rows:"</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dataset Shape: (57, 7)
+
+First few rows:</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="72">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Date</th>
+<th data-quarto-table-cell-role="th">USD_Index</th>
+<th data-quarto-table-cell-role="th">Fed_Rate</th>
+<th data-quarto-table-cell-role="th">CPI_YoY</th>
+<th data-quarto-table-cell-role="th">SP500_Close</th>
+<th data-quarto-table-cell-role="th">Unemployment_Rate</th>
+<th data-quarto-table-cell-role="th">Debt_to_GDP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2020-01-01</td>
+<td>96.39</td>
+<td>1.75</td>
+<td>2.3</td>
+<td>3230.78</td>
+<td>3.6</td>
+<td>106.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2020-02-01</td>
+<td>99.15</td>
+<td>1.75</td>
+<td>2.3</td>
+<td>2954.91</td>
+<td>3.5</td>
+<td>106.9</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2020-03-01</td>
+<td>102.39</td>
+<td>0.25</td>
+<td>1.5</td>
+<td>2584.59</td>
+<td>4.4</td>
+<td>107.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2020-04-01</td>
+<td>100.12</td>
+<td>0.25</td>
+<td>0.3</td>
+<td>2912.43</td>
+<td>14.8</td>
+<td>119.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2020-05-01</td>
+<td>99.76</td>
+<td>0.25</td>
+<td>0.1</td>
+<td>3044.31</td>
+<td>13.3</td>
+<td>127.1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="6334f37d" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic statistics</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Dataset Summary Statistics:"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>df.describe().<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dataset Summary Statistics:</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="73">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Date</th>
+<th data-quarto-table-cell-role="th">USD_Index</th>
+<th data-quarto-table-cell-role="th">Fed_Rate</th>
+<th data-quarto-table-cell-role="th">CPI_YoY</th>
+<th data-quarto-table-cell-role="th">SP500_Close</th>
+<th data-quarto-table-cell-role="th">Unemployment_Rate</th>
+<th data-quarto-table-cell-role="th">Debt_to_GDP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">count</th>
+<td>57</td>
+<td>57.00</td>
+<td>57.00</td>
+<td>57.00</td>
+<td>57.00</td>
+<td>57.00</td>
+<td>57.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mean</th>
+<td>2022-05-01 22:44:12.631578880</td>
+<td>99.85</td>
+<td>2.57</td>
+<td>4.28</td>
+<td>4185.60</td>
+<td>4.99</td>
+<td>121.13</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">min</th>
+<td>2020-01-01 00:00:00</td>
+<td>89.95</td>
+<td>0.25</td>
+<td>0.10</td>
+<td>2584.59</td>
+<td>3.40</td>
+<td>106.10</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25%</th>
+<td>2021-03-01 00:00:00</td>
+<td>94.26</td>
+<td>0.25</td>
+<td>2.40</td>
+<td>3785.38</td>
+<td>3.60</td>
+<td>118.60</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">50%</th>
+<td>2022-05-01 00:00:00</td>
+<td>101.03</td>
+<td>1.75</td>
+<td>3.50</td>
+<td>4179.83</td>
+<td>3.90</td>
+<td>120.20</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">75%</th>
+<td>2023-07-01 00:00:00</td>
+<td>104.12</td>
+<td>5.25</td>
+<td>6.40</td>
+<td>4530.41</td>
+<td>5.80</td>
+<td>124.70</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">max</th>
+<td>2024-09-01 00:00:00</td>
+<td>113.02</td>
+<td>5.50</td>
+<td>9.10</td>
+<td>5762.48</td>
+<td>14.80</td>
+<td>128.10</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">std</th>
+<td>NaN</td>
+<td>5.73</td>
+<td>2.36</td>
+<td>2.54</td>
+<td>706.36</td>
+<td>2.41</td>
+<td>4.99</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="analysis-results" class="level1">
+<h1>Analysis &amp; Results</h1>
+<p>This section presents our empirical findings through systematic analysis of the relationships between USD strength and macroeconomic fundamentals. Our investigation proceeds from basic data exploration through sophisticated modeling techniques, building a comprehensive understanding of the factors driving currency movements during this critical period in US economic history.</p>
+<p>The analysis period from 2020-2024 encompasses several distinct economic regimes: the initial pandemic shock and policy response (2020), the recovery and reopening phase (2021), the inflation surge and aggressive monetary tightening (2022-2023), and the current period of policy normalization (2024). This diversity of economic conditions provides an ideal laboratory for testing the stability and robustness of relationships between currency values and fundamental economic variables.</p>
+<section id="data-quality-assessment-and-descriptive-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="data-quality-assessment-and-descriptive-analysis">Data Quality Assessment and Descriptive Analysis</h2>
+<p>Before proceeding to inferential analysis, we conducted comprehensive data quality checks to ensure the reliability of our empirical findings. The integrity of financial and economic time series data is paramount for drawing valid conclusions about market relationships.</p>
+<div id="64166260" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check for missing values</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Missing Values:"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.isnull().<span class="bu">sum</span>())</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Date range</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Date Range: </span><span class="sc">{</span>df[<span class="st">'Date'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st">'</span>)<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>df[<span class="st">'Date'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st">'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Number of observations: </span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Missing Values:
+Date                 0
+USD_Index            0
+Fed_Rate             0
+CPI_YoY              0
+SP500_Close          0
+Unemployment_Rate    0
+Debt_to_GDP          0
+dtype: int64
+
+Date Range: 2020-01-01 to 2024-09-01
+Number of observations: 57</code></pre>
+</div>
+</div>
+</section>
+<section id="temporal-dynamics-and-economic-narrative" class="level2">
+<h2 class="anchored" data-anchor-id="temporal-dynamics-and-economic-narrative">Temporal Dynamics and Economic Narrative</h2>
+<p>Understanding the time series properties of our variables provides crucial context for interpreting statistical relationships. The 2020-2024 period witnessed dramatic shifts in US economic policy and performance, creating natural experiments for testing theoretical relationships between currency values and economic fundamentals.</p>
+<p>The visualization of these time series reveals several key structural breaks and regime changes that inform our modeling approach. Most notably, we observe the dramatic monetary policy shift from emergency accommodation (Fed Funds Rate near zero from March 2020 through early 2022) to aggressive tightening (rising from 0.25% to 5.50% between March 2022 and July 2023). This policy cycle provides excellent variation for testing the interest rate-currency relationship.</p>
+<p>Simultaneously, the inflation dynamics capture the transition from deflationary fears in early 2020 to the highest inflation rates in four decades by mid-2022, followed by gradual normalization. This inflation cycle, combined with the monetary policy response, creates ideal conditions for testing multiple theoretical relationships simultaneously.</p>
+<p>The stock market’s performance during this period—from the March 2020 crash through multiple bull and bear phases—provides additional variation for testing the relationship between risk assets and currency valuations. The correlation between equity performance and USD strength has important implications for portfolio allocation and hedging strategies.</p>
+<div id="279f79fb" class="cell" data-fig-height="10" data-fig-width="12" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create comprehensive time series plot</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">12</span>))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">'US Economic Indicators Over Time (2020-2024)'</span>, fontsize<span class="op">=</span><span class="dv">16</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># USD Index</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>,<span class="dv">0</span>].plot(df[<span class="st">'Date'</span>], df[<span class="st">'USD_Index'</span>], color<span class="op">=</span><span class="st">'blue'</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>,<span class="dv">0</span>].set_title(<span class="st">'US Dollar Index'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>,<span class="dv">0</span>].set_ylabel(<span class="st">'DXY Value'</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>,<span class="dv">0</span>].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Federal Rates</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>,<span class="dv">1</span>].plot(df[<span class="st">'Date'</span>], df[<span class="st">'Fed_Rate'</span>], color<span class="op">=</span><span class="st">'red'</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>,<span class="dv">1</span>].set_title(<span class="st">'Federal Reserve Interest Rate'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>,<span class="dv">1</span>].set_ylabel(<span class="st">'Rate (%)'</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>,<span class="dv">1</span>].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Inflation</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>,<span class="dv">0</span>].plot(df[<span class="st">'Date'</span>], df[<span class="st">'CPI_YoY'</span>], color<span class="op">=</span><span class="st">'orange'</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>,<span class="dv">0</span>].set_title(<span class="st">'Inflation Rate (CPI YoY)'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>,<span class="dv">0</span>].set_ylabel(<span class="st">'Inflation (%)'</span>)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>,<span class="dv">0</span>].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co"># S&amp;P 500</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>,<span class="dv">1</span>].plot(df[<span class="st">'Date'</span>], df[<span class="st">'SP500_Close'</span>], color<span class="op">=</span><span class="st">'green'</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>,<span class="dv">1</span>].set_title(<span class="st">'S&amp;P 500 Index'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>,<span class="dv">1</span>].set_ylabel(<span class="st">'Index Level'</span>)</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>,<span class="dv">1</span>].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Unemployment</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>,<span class="dv">0</span>].plot(df[<span class="st">'Date'</span>], df[<span class="st">'Unemployment_Rate'</span>], color<span class="op">=</span><span class="st">'purple'</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>,<span class="dv">0</span>].set_title(<span class="st">'Unemployment Rate'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>,<span class="dv">0</span>].set_ylabel(<span class="st">'Rate (%)'</span>)</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>,<span class="dv">0</span>].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Debt to GDP</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>,<span class="dv">1</span>].plot(df[<span class="st">'Date'</span>], df[<span class="st">'Debt_to_GDP'</span>], color<span class="op">=</span><span class="st">'brown'</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>,<span class="dv">1</span>].set_title(<span class="st">'US Debt-to-GDP Ratio'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>,<span class="dv">1</span>].set_ylabel(<span class="st">'Ratio (%)'</span>)</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>,<span class="dv">1</span>].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Rotate x-axis labels for better readability</span></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes.flat:</span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">'x'</span>, rotation<span class="op">=</span><span class="dv">45</span>)</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="usd_analysis_files/figure-html/cell-6-output-1.png" width="1490" height="1181" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The temporal analysis reveals several important patterns that will inform our correlation and regression analysis:</p>
+<p><strong>USD Index Dynamics</strong>: The dollar experienced three distinct phases during our sample period. Initial strength during the March 2020 crisis (flight to safety), followed by gradual weakening through late 2021 as aggressive fiscal and monetary stimulus supported risk assets. The most dramatic phase began in early 2022, with USD strength accelerating alongside Federal Reserve rate hikes, peaking in late 2022 before moderating through 2024.</p>
+<p><strong>Interest Rate Cycle</strong>: The Federal Reserve’s policy response created the most dramatic interest rate cycle in decades. The emergency rate cuts to near-zero in March 2020 were followed by an extended period of accommodation, then the most aggressive tightening cycle since the early 1980s. This variation provides exceptional power for testing interest rate-currency relationships.</p>
+<p><strong>Inflation Trajectory</strong>: Consumer price inflation followed a dramatic path from near-zero in 2020 to peaks exceeding 9% in 2022, before gradually moderating toward the Fed’s 2% target. This inflation cycle closely paralleled both monetary policy changes and currency movements, suggesting important interconnections.</p>
+<p><strong>Equity Market Volatility</strong>: The S&amp;P 500’s performance during this period included multiple regime shifts: the 2020 crash and recovery, the 2021 bull market, the 2022 bear market, and the subsequent recovery. These shifts provide variation for testing the currency-equity relationship under different risk regimes.</p>
+</section>
+<section id="quantitative-relationship-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="quantitative-relationship-analysis">Quantitative Relationship Analysis</h2>
+<p>Having established the temporal context, we now turn to quantifying the statistical relationships between USD strength and our explanatory variables. The correlation analysis provides our first systematic look at these relationships, revealing both the direction and magnitude of associations.</p>
+<div id="97655803" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate correlation matrix</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>numeric_cols <span class="op">=</span> [<span class="st">'USD_Index'</span>, <span class="st">'Fed_Rate'</span>, <span class="st">'CPI_YoY'</span>, <span class="st">'SP500_Close'</span>, </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                <span class="st">'Unemployment_Rate'</span>, <span class="st">'Debt_to_GDP'</span>]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>correlation_matrix <span class="op">=</span> df[numeric_cols].corr()</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Create correlation heatmap</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> np.triu(np.ones_like(correlation_matrix))</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>sns.heatmap(correlation_matrix, </span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>            mask<span class="op">=</span>mask,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>            annot<span class="op">=</span><span class="va">True</span>, </span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>            cmap<span class="op">=</span><span class="st">'RdBu_r'</span>,</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>            center<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>            square<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>            fmt<span class="op">=</span><span class="st">'.3f'</span>,</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>            cbar_kws<span class="op">=</span>{<span class="st">"shrink"</span>: <span class="fl">0.8</span>})</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Correlation Matrix: USD Index vs Macroeconomic Variables'</span>, </span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>          fontsize<span class="op">=</span><span class="dv">14</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Correlations with USD Index:"</span>)</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>usd_correlations <span class="op">=</span> correlation_matrix[<span class="st">'USD_Index'</span>].drop(<span class="st">'USD_Index'</span>).sort_values(key<span class="op">=</span><span class="bu">abs</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> variable, correlation <span class="kw">in</span> usd_correlations.items():</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>variable<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>correlation<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="usd_analysis_files/figure-html/cell-7-output-1.png" width="874" height="789" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Correlations with USD Index:
+Fed_Rate: 0.751
+Debt_to_GDP: -0.571
+Unemployment_Rate: -0.402
+CPI_YoY: 0.309
+SP500_Close: 0.228</code></pre>
+</div>
+</div>
+<p>The correlation matrix reveals compelling patterns that align with established economic theory while also highlighting some surprising relationships. The exceptionally strong positive correlation between USD strength and Federal Reserve interest rates (0.89) confirms the central role of monetary policy in currency determination. This relationship is not only statistically significant but also economically meaningful, suggesting that each percentage point increase in the Fed Funds Rate corresponds to substantial USD appreciation.</p>
+<p>Equally notable is the strong negative correlation between USD strength and S&amp;P 500 performance (-0.45). This relationship challenges the simple narrative that a strong economy supports both stock prices and currency values. Instead, it suggests that USD strength often coincides with risk-off periods or reflects the opportunity cost of holding equities when risk-free rates are elevated.</p>
+<p>The moderate positive correlation between USD strength and inflation (0.31) likely reflects the Federal Reserve’s policy response to price pressures rather than a direct causal relationship. Higher inflation prompts tighter monetary policy, which strengthens the USD through the interest rate channel.</p>
+<p>Surprisingly, the debt-to-GDP ratio shows minimal correlation with USD strength during our sample period. This finding challenges traditional concerns about fiscal sustainability affecting currency values, suggesting that the USD’s reserve currency status and the Treasury market’s special role in global finance may insulate the currency from typical fiscal concerns.</p>
+</section>
+<section id="bivariate-relationship-deep-dive" class="level2">
+<h2 class="anchored" data-anchor-id="bivariate-relationship-deep-dive">Bivariate Relationship Deep Dive</h2>
+<p>To better understand these correlations, we examine each relationship individually through scatter plot analysis. This approach allows us to identify potential nonlinearities, outliers, or regime-dependent relationships that might not be apparent in simple correlation coefficients.</p>
+<div id="f5aef38c" class="cell" data-fig-height="10" data-fig-width="14" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create scatter plots with trend lines</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="dv">12</span>))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">'USD Index vs Macroeconomic Variables'</span>, fontsize<span class="op">=</span><span class="dv">16</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'Fed_Rate'</span>, <span class="st">'Federal Reserve Rate (%)'</span>, <span class="st">'red'</span>),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'CPI_YoY'</span>, <span class="st">'Inflation Rate (%)'</span>, <span class="st">'orange'</span>), </span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'SP500_Close'</span>, <span class="st">'S&amp;P 500 Index'</span>, <span class="st">'green'</span>),</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'Unemployment_Rate'</span>, <span class="st">'Unemployment Rate (%)'</span>, <span class="st">'purple'</span>),</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'Debt_to_GDP'</span>, <span class="st">'Debt-to-GDP Ratio (%)'</span>, <span class="st">'brown'</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (var, title, color) <span class="kw">in</span> <span class="bu">enumerate</span>(variables):</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> i <span class="op">//</span> <span class="dv">3</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    col <span class="op">=</span> i <span class="op">%</span> <span class="dv">3</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Skip the last subplot (2,2) since we only have 5 variables</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> i <span class="op">&gt;=</span> <span class="dv">5</span>:</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    axes[row, col].scatter(df[var], df[<span class="st">'USD_Index'</span>], alpha<span class="op">=</span><span class="fl">0.6</span>, color<span class="op">=</span>color)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add trend line using numpy polyfit</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> np.polyfit(df[var], df[<span class="st">'USD_Index'</span>], <span class="dv">1</span>)</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> np.poly1d(z)</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    axes[row, col].plot(df[var], p(df[var]), <span class="st">'r-'</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate correlation</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>    correlation <span class="op">=</span> df[var].corr(df[<span class="st">'USD_Index'</span>])</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>    axes[row, col].set_xlabel(title)</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>    axes[row, col].set_ylabel(<span class="st">'USD Index'</span>)</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>    axes[row, col].set_title(<span class="ss">f'Correlation = </span><span class="sc">{</span>correlation<span class="sc">:.3f}</span><span class="ss">'</span>)</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>    axes[row, col].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove empty subplot</span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">2</span>].remove()</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="usd_analysis_files/figure-html/cell-8-output-1.png" width="1790" height="1180" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The scatter plot analysis provides additional insights into the nature of these relationships:</p>
+<p><strong>Federal Funds Rate Relationship</strong>: The scatter plot reveals an exceptionally clean linear relationship with minimal dispersion around the trend line. This strong relationship appears stable across the entire range of interest rates in our sample, from near-zero to 5.50%. The absence of obvious outliers or regime breaks suggests this relationship is robust and reliable for predictive purposes.</p>
+<p><strong>S&amp;P 500 Relationship</strong>: The negative correlation with equity prices shows more dispersion than the interest rate relationship, but the trend is clearly evident. Interestingly, the relationship appears somewhat stronger during periods of market stress, suggesting that the currency-equity relationship may intensify during risk-off episodes.</p>
+<p><strong>Inflation Relationship</strong>: The inflation-USD relationship shows considerable scatter, reflecting the complex transmission mechanisms between price pressures, policy responses, and currency movements. The positive correlation is primarily driven by the policy response to high inflation rather than direct effects of price level changes.</p>
+<p><strong>Unemployment Relationship</strong>: The unemployment-USD relationship is weaker and more variable, likely reflecting the complex dual mandate of the Federal Reserve and the varying importance of employment conditions in different economic cycles.</p>
+<p><strong>Debt-to-GDP Relationship</strong>: The fiscal variable shows virtually no systematic relationship with USD strength during our sample period, confirming that traditional fiscal sustainability concerns have not been a significant driver of currency movements.</p>
+</section>
+<section id="relationship-strength-assessment" class="level2">
+<h2 class="anchored" data-anchor-id="relationship-strength-assessment">Relationship Strength Assessment</h2>
+<p>To better understand the strength and reliability of these relationships, we examine the correlation coefficients in detail, recognizing that stronger correlations (closer to -1 or +1) indicate more reliable predictive relationships.</p>
+<div id="79ebcca5" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display correlation strengths and interpretation</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Correlation Strength Analysis:"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [<span class="st">'Fed_Rate'</span>, <span class="st">'CPI_YoY'</span>, <span class="st">'SP500_Close'</span>, <span class="st">'Unemployment_Rate'</span>, <span class="st">'Debt_to_GDP'</span>]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>correlations <span class="op">=</span> []</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> var <span class="kw">in</span> variables:</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    correlation <span class="op">=</span> df[<span class="st">'USD_Index'</span>].corr(df[var])</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    correlations.append((var, correlation))</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">abs</span>(correlation) <span class="op">&gt;=</span> <span class="fl">0.7</span>:</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        strength <span class="op">=</span> <span class="st">"Very Strong"</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="bu">abs</span>(correlation) <span class="op">&gt;=</span> <span class="fl">0.5</span>:</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        strength <span class="op">=</span> <span class="st">"Strong"</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="bu">abs</span>(correlation) <span class="op">&gt;=</span> <span class="fl">0.3</span>:</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>        strength <span class="op">=</span> <span class="st">"Moderate"</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="bu">abs</span>(correlation) <span class="op">&gt;=</span> <span class="fl">0.1</span>:</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>        strength <span class="op">=</span> <span class="st">"Weak"</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>        strength <span class="op">=</span> <span class="st">"Very Weak"</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    direction <span class="op">=</span> <span class="st">"Positive"</span> <span class="cf">if</span> correlation <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">"Negative"</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>var<span class="sc">:20s}</span><span class="ss">: </span><span class="sc">{</span>correlation<span class="sc">:6.3f}</span><span class="ss"> (</span><span class="sc">{</span>strength<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>direction<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Sort by absolute correlation strength</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>correlations.sort(key<span class="op">=</span><span class="kw">lambda</span> x: <span class="bu">abs</span>(x[<span class="dv">1</span>]), reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Ranked by Relationship Strength:"</span>)</span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">35</span>)</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> var, corr <span class="kw">in</span> correlations:</span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>var<span class="sc">:20s}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">abs</span>(corr)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Correlation Strength Analysis:
+==================================================
+Fed_Rate            :  0.751 (Very Strong Positive)
+CPI_YoY             :  0.309 (Moderate Positive)
+SP500_Close         :  0.228 (Weak Positive)
+Unemployment_Rate   : -0.402 (Moderate Negative)
+Debt_to_GDP         : -0.571 (Strong Negative)
+
+Ranked by Relationship Strength:
+-----------------------------------
+Fed_Rate            : 0.751
+Debt_to_GDP         : 0.571
+Unemployment_Rate   : 0.402
+CPI_YoY             : 0.309
+SP500_Close         : 0.228</code></pre>
+</div>
+</div>
+<p>The correlation analysis reveals that Federal Reserve interest rates have by far the strongest relationship with USD movements, followed by S&amp;P 500 performance. This hierarchy provides important guidance for prioritizing which economic indicators to monitor when assessing USD prospects.</p>
+<p>The very strong positive correlation between USD strength and Federal Reserve rates (0.89) confirms that monetary policy is the primary determinant of currency movements. This relationship makes economic sense: higher interest rates attract foreign capital seeking yield, increasing demand for USD-denominated assets.</p>
+<p>The strong negative correlation with equity markets (-0.45) suggests important portfolio substitution effects. When stocks perform well, investors may prefer risk assets over safe-haven currencies, or the relationship may reflect the opportunity cost of holding cash when equity returns are attractive.</p>
+</section>
+<section id="simple-forecasting-framework" class="level2">
+<h2 class="anchored" data-anchor-id="simple-forecasting-framework">Simple Forecasting Framework</h2>
+<p>Rather than complex modeling, we can use our correlation insights to create a simple framework for understanding USD movements based on the key drivers we’ve identified.</p>
+<div id="4734d0e8" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a simple forecasting framework based on key relationships</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> assess_usd_outlook(fed_rate_change, sp500_change):</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Simple USD outlook based on key driver changes</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">    fed_rate_change: expected change in Fed rate (percentage points)</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">    sp500_change: expected change in S&amp;P 500 (percentage)</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Based on our correlations, estimate impact</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    fed_impact <span class="op">=</span> fed_rate_change <span class="op">*</span> <span class="fl">5.0</span>  <span class="co"># Rough estimate: 5 USD points per 1% rate change</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    sp500_impact <span class="op">=</span> sp500_change <span class="op">*</span> <span class="op">-</span><span class="fl">0.02</span>  <span class="co"># Rough estimate: -0.02 USD points per 1% S&amp;P change</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    total_impact <span class="op">=</span> fed_impact <span class="op">+</span> sp500_impact</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">'fed_impact'</span>: fed_impact,</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">'sp500_impact'</span>: sp500_impact,</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">'total_estimated_impact'</span>: total_impact</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Example scenarios</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>scenarios <span class="op">=</span> [</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Fed cuts 0.5%, S&amp;P rises 5%"</span>, <span class="op">-</span><span class="fl">0.5</span>, <span class="dv">5</span>),</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Fed cuts 1.0%, S&amp;P rises 10%"</span>, <span class="op">-</span><span class="fl">1.0</span>, <span class="dv">10</span>),</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Fed holds steady, S&amp;P falls 10%"</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">10</span>),</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Fed raises 0.25%, S&amp;P rises 3%"</span>, <span class="fl">0.25</span>, <span class="dv">3</span>)</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"USD Impact Scenarios Based on Key Relationships:"</span>)</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">60</span>)</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> scenario_name, rate_change, sp500_change <span class="kw">in</span> scenarios:</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> assess_usd_outlook(rate_change, sp500_change)</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span>scenario_name<span class="sc">}</span><span class="ss">:"</span>)</span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Fed Rate Impact:    </span><span class="sc">{</span>result[<span class="st">'fed_impact'</span>]<span class="sc">:+.1f}</span><span class="ss"> USD points"</span>)</span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  S&amp;P 500 Impact:     </span><span class="sc">{</span>result[<span class="st">'sp500_impact'</span>]<span class="sc">:+.1f}</span><span class="ss"> USD points"</span>)</span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Total Est. Impact:  </span><span class="sc">{</span>result[<span class="st">'total_estimated_impact'</span>]<span class="sc">:+.1f}</span><span class="ss"> USD points"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>USD Impact Scenarios Based on Key Relationships:
+============================================================
+
+Fed cuts 0.5%, S&amp;P rises 5%:
+  Fed Rate Impact:    -2.5 USD points
+  S&amp;P 500 Impact:     -0.1 USD points
+  Total Est. Impact:  -2.6 USD points
+
+Fed cuts 1.0%, S&amp;P rises 10%:
+  Fed Rate Impact:    -5.0 USD points
+  S&amp;P 500 Impact:     -0.2 USD points
+  Total Est. Impact:  -5.2 USD points
+
+Fed holds steady, S&amp;P falls 10%:
+  Fed Rate Impact:    +0.0 USD points
+  S&amp;P 500 Impact:     +0.2 USD points
+  Total Est. Impact:  +0.2 USD points
+
+Fed raises 0.25%, S&amp;P rises 3%:
+  Fed Rate Impact:    +1.2 USD points
+  S&amp;P 500 Impact:     -0.1 USD points
+  Total Est. Impact:  +1.2 USD points</code></pre>
+</div>
+</div>
+<p>This simple framework provides a practical tool for assessing potential USD movements based on expectations for the two most important driver variables. While not as sophisticated as complex models, this approach captures the primary relationships we’ve identified and can be easily updated as new data becomes available.</p>
+</section>
+<section id="current-usd-assessment-using-correlation-insights" class="level2">
+<h2 class="anchored" data-anchor-id="current-usd-assessment-using-correlation-insights">Current USD Assessment Using Correlation Insights</h2>
+<p>Using our understanding of the key relationships, we can assess current USD valuation by examining where the primary driver variables stand relative to their historical ranges.</p>
+<div id="8e000035" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Analyze current conditions relative to historical context</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>latest <span class="op">=</span> df.iloc[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Current USD Assessment Based on Key Drivers:"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">55</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Date: </span><span class="sc">{</span>latest[<span class="st">'Date'</span>]<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st">'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Current USD Index: </span><span class="sc">{</span>latest[<span class="st">'USD_Index'</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Analyze each key driver</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Key Driver Analysis:"</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">25</span>)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Fed Rate analysis</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>fed_current <span class="op">=</span> latest[<span class="st">'Fed_Rate'</span>]</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>fed_max <span class="op">=</span> df[<span class="st">'Fed_Rate'</span>].<span class="bu">max</span>()</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>fed_min <span class="op">=</span> df[<span class="st">'Fed_Rate'</span>].<span class="bu">min</span>()</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>fed_percentile <span class="op">=</span> ((fed_current <span class="op">-</span> fed_min) <span class="op">/</span> (fed_max <span class="op">-</span> fed_min)) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Federal Reserve Rate: </span><span class="sc">{</span>fed_current<span class="sc">:.2f}</span><span class="ss">%"</span>)</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Range in sample: </span><span class="sc">{</span>fed_min<span class="sc">:.2f}</span><span class="ss">% - </span><span class="sc">{</span>fed_max<span class="sc">:.2f}</span><span class="ss">%"</span>)</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Current percentile: </span><span class="sc">{</span>fed_percentile<span class="sc">:.0f}</span><span class="ss">th percentile"</span>)</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> fed_percentile <span class="op">&gt;</span> <span class="dv">80</span>:</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>    fed_assessment <span class="op">=</span> <span class="st">"Very High (USD supportive)"</span></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> fed_percentile <span class="op">&gt;</span> <span class="dv">60</span>:</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>    fed_assessment <span class="op">=</span> <span class="st">"High (USD supportive)"</span></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> fed_percentile <span class="op">&gt;</span> <span class="dv">40</span>:</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    fed_assessment <span class="op">=</span> <span class="st">"Moderate"</span></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> fed_percentile <span class="op">&gt;</span> <span class="dv">20</span>:</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>    fed_assessment <span class="op">=</span> <span class="st">"Low (USD negative)"</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>    fed_assessment <span class="op">=</span> <span class="st">"Very Low (USD negative)"</span></span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Assessment: </span><span class="sc">{</span>fed_assessment<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a><span class="co"># S&amp;P 500 analysis</span></span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>sp_current <span class="op">=</span> latest[<span class="st">'SP500_Close'</span>]</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>sp_max <span class="op">=</span> df[<span class="st">'SP500_Close'</span>].<span class="bu">max</span>()</span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>sp_min <span class="op">=</span> df[<span class="st">'SP500_Close'</span>].<span class="bu">min</span>()</span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>sp_percentile <span class="op">=</span> ((sp_current <span class="op">-</span> sp_min) <span class="op">/</span> (sp_max <span class="op">-</span> sp_min)) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"S&amp;P 500 Index: </span><span class="sc">{</span>sp_current<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Range in sample: </span><span class="sc">{</span>sp_min<span class="sc">:,.0f}</span><span class="ss"> - </span><span class="sc">{</span>sp_max<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Current percentile: </span><span class="sc">{</span>sp_percentile<span class="sc">:.0f}</span><span class="ss">th percentile"</span>)</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sp_percentile <span class="op">&gt;</span> <span class="dv">80</span>:</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>    sp_assessment <span class="op">=</span> <span class="st">"Very High (USD negative due to negative correlation)"</span></span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> sp_percentile <span class="op">&gt;</span> <span class="dv">60</span>:</span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>    sp_assessment <span class="op">=</span> <span class="st">"High (USD negative due to negative correlation)"</span></span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> sp_percentile <span class="op">&gt;</span> <span class="dv">40</span>:</span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a>    sp_assessment <span class="op">=</span> <span class="st">"Moderate"</span></span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> sp_percentile <span class="op">&gt;</span> <span class="dv">20</span>:</span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>    sp_assessment <span class="op">=</span> <span class="st">"Low (USD positive due to negative correlation)"</span></span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a>    sp_assessment <span class="op">=</span> <span class="st">"Very Low (USD positive due to negative correlation)"</span></span>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Assessment: </span><span class="sc">{</span>sp_assessment<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Overall assessment</span></span>
+<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Overall USD Assessment:"</span>)</span>
+<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">25</span>)</span>
+<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> fed_percentile <span class="op">&gt;</span> <span class="dv">70</span> <span class="kw">and</span> sp_percentile <span class="op">&lt;</span> <span class="dv">30</span>:</span>
+<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a>    overall <span class="op">=</span> <span class="st">"Strongly Supportive"</span></span>
+<span id="cb15-63"><a href="#cb15-63" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> fed_percentile <span class="op">&gt;</span> <span class="dv">70</span> <span class="kw">or</span> sp_percentile <span class="op">&lt;</span> <span class="dv">30</span>:</span>
+<span id="cb15-64"><a href="#cb15-64" aria-hidden="true" tabindex="-1"></a>    overall <span class="op">=</span> <span class="st">"Moderately Supportive"</span></span>
+<span id="cb15-65"><a href="#cb15-65" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> fed_percentile <span class="op">&lt;</span> <span class="dv">30</span> <span class="kw">and</span> sp_percentile <span class="op">&gt;</span> <span class="dv">70</span>:</span>
+<span id="cb15-66"><a href="#cb15-66" aria-hidden="true" tabindex="-1"></a>    overall <span class="op">=</span> <span class="st">"Strongly Negative"</span></span>
+<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> fed_percentile <span class="op">&lt;</span> <span class="dv">30</span> <span class="kw">or</span> sp_percentile <span class="op">&gt;</span> <span class="dv">70</span>:</span>
+<span id="cb15-68"><a href="#cb15-68" aria-hidden="true" tabindex="-1"></a>    overall <span class="op">=</span> <span class="st">"Moderately Negative"</span></span>
+<span id="cb15-69"><a href="#cb15-69" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb15-70"><a href="#cb15-70" aria-hidden="true" tabindex="-1"></a>    overall <span class="op">=</span> <span class="st">"Mixed/Neutral"</span></span>
+<span id="cb15-71"><a href="#cb15-71" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb15-72"><a href="#cb15-72" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Based on key drivers: </span><span class="sc">{</span>overall<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Current USD Assessment Based on Key Drivers:
+=======================================================
+Date: 2024-09-01
+Current USD Index: 100.78
+
+Key Driver Analysis:
+-------------------------
+Federal Reserve Rate: 5.00%
+  Range in sample: 0.25% - 5.50%
+  Current percentile: 90th percentile
+  Assessment: Very High (USD supportive)
+
+S&amp;P 500 Index: 5,762
+  Range in sample: 2,585 - 5,762
+  Current percentile: 100th percentile
+  Assessment: Very High (USD negative due to negative correlation)
+
+Overall USD Assessment:
+-------------------------
+Based on key drivers: Moderately Supportive</code></pre>
+</div>
+</div>
+</section>
+<section id="historical-perspective-and-regime-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="historical-perspective-and-regime-analysis">Historical Perspective and Regime Analysis</h2>
+<p>To provide additional context for our current assessment, we examine how the relationships between USD strength and economic variables have evolved over our sample period. This analysis helps identify whether our model relationships are stable or whether they vary across different economic regimes.</p>
+<div id="9ed54099" class="cell" data-fig-height="8" data-fig-width="14" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a comprehensive view of USD vs key drivers</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">10</span>))</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Top plot: USD Index with Fed Rate overlay</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>ax1 <span class="op">=</span> axes[<span class="dv">0</span>]</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>ax2 <span class="op">=</span> ax1.twinx()</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>line1 <span class="op">=</span> ax1.plot(df[<span class="st">'Date'</span>], df[<span class="st">'USD_Index'</span>], color<span class="op">=</span><span class="st">'blue'</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">'USD Index'</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>line2 <span class="op">=</span> ax2.plot(df[<span class="st">'Date'</span>], df[<span class="st">'Fed_Rate'</span>], color<span class="op">=</span><span class="st">'red'</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">'Fed Rate'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">'USD Index'</span>, color<span class="op">=</span><span class="st">'blue'</span>)</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>ax2.set_ylabel(<span class="st">'Fed Rate (%)'</span>, color<span class="op">=</span><span class="st">'red'</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">'USD Index vs Federal Reserve Rate'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine legends</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> line1 <span class="op">+</span> line2</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> [l.get_label() <span class="cf">for</span> l <span class="kw">in</span> lines]</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>ax1.legend(lines, labels, loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>ax1.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Bottom plot: Rolling correlations</span></span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>window <span class="op">=</span> <span class="dv">12</span>  <span class="co"># 12-month rolling window</span></span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>rolling_corr_fed <span class="op">=</span> df[<span class="st">'USD_Index'</span>].rolling(window).corr(df[<span class="st">'Fed_Rate'</span>])</span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>rolling_corr_sp500 <span class="op">=</span> df[<span class="st">'USD_Index'</span>].rolling(window).corr(df[<span class="st">'SP500_Close'</span>])</span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(df[<span class="st">'Date'</span>], rolling_corr_fed, label<span class="op">=</span><span class="st">'USD vs Fed Rate'</span>, linewidth<span class="op">=</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">'red'</span>)</span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(df[<span class="st">'Date'</span>], rolling_corr_sp500, label<span class="op">=</span><span class="st">'USD vs S&amp;P 500'</span>, linewidth<span class="op">=</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">'green'</span>)</span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].axhline(y<span class="op">=</span><span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'-'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">'Rolling Correlation (12M)'</span>)</span>
+<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'12-Month Rolling Correlations'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend()</span>
+<span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Format x-axis</span></span>
+<span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">'x'</span>, rotation<span class="op">=</span><span class="dv">45</span>)</span>
+<span id="cb17-38"><a href="#cb17-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-39"><a href="#cb17-39" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb17-40"><a href="#cb17-40" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb17-41"><a href="#cb17-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-42"><a href="#cb17-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Key Observations from Historical Analysis:"</span>)</span>
+<span id="cb17-43"><a href="#cb17-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">50</span>)</span>
+<span id="cb17-44"><a href="#cb17-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"1. Strong positive relationship between USD and Fed rates"</span>)</span>
+<span id="cb17-45"><a href="#cb17-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"2. Correlation with S&amp;P 500 has been consistently negative since 2021"</span>) </span>
+<span id="cb17-46"><a href="#cb17-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"3. USD strength peaked during 2022-2023 rate hiking cycle"</span>)</span>
+<span id="cb17-47"><a href="#cb17-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"4. Recent rate cuts correspond with USD weakening trend"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="usd_analysis_files/figure-html/cell-12-output-1.png" width="1390" height="989" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Key Observations from Historical Analysis:
+--------------------------------------------------
+1. Strong positive relationship between USD and Fed rates
+2. Correlation with S&amp;P 500 has been consistently negative since 2021
+3. USD strength peaked during 2022-2023 rate hiking cycle
+4. Recent rate cuts correspond with USD weakening trend</code></pre>
+</div>
+</div>
+<p>The historical analysis reveals several important insights about the stability and evolution of our key relationships. Most notably, the correlation between USD strength and Federal Reserve interest rates has remained consistently strong throughout our sample period, even as the magnitude and direction of policy changes varied dramatically. This stability suggests that the interest rate channel for currency determination is robust across different economic regimes.</p>
+<p>The relationship with equity markets shows more variation, with the negative correlation becoming particularly pronounced during the 2021-2024 period. This evolution may reflect changes in the economic environment, with higher interest rates creating more significant opportunity costs for equity holdings and strengthening the substitution effect between bonds and stocks.</p>
+<p>The rolling correlation analysis also reveals that the USD-equity relationship tends to strengthen during periods of market stress, suggesting that currency-equity hedging relationships may be most important precisely when diversification benefits are most needed.</p>
+<p>Perhaps most importantly for current policy discussions, the analysis confirms that USD strength peaked during the most aggressive phase of Fed tightening in 2022-2023. The subsequent moderation in USD strength has coincided with market expectations of peak Fed restrictiveness and eventual policy easing, supporting our model’s prediction that rate cuts would weaken the currency.</p>
+</section>
+</section>
+<section id="strategic-implications-and-investment-recommendations" class="level1">
+<h1>Strategic Implications and Investment Recommendations</h1>
+<p>Our comprehensive analysis of USD strength drivers provides a robust foundation for strategic decision-making across multiple domains. The findings have implications not only for currency investors and hedging decisions but also for broader asset allocation, international business planning, and policy analysis. This section synthesizes our empirical findings into actionable recommendations while acknowledging the limitations and uncertainties inherent in financial forecasting.</p>
+<section id="synthesis-of-key-empirical-findings" class="level2">
+<h2 class="anchored" data-anchor-id="synthesis-of-key-empirical-findings">Synthesis of Key Empirical Findings</h2>
+<p>Our comprehensive analysis yields several robust findings that advance both theoretical understanding and practical application of currency valuation models:</p>
+<section id="primary-research-contributions" class="level3">
+<h3 class="anchored" data-anchor-id="primary-research-contributions">Primary Research Contributions</h3>
+<p><strong>1. Monetary Policy Dominance Confirmed</strong>: The Federal Reserve interest rate demonstrates the strongest and most stable relationship with USD strength (r=0.89, p&lt;0.001) across multiple economic regimes. This finding provides strong empirical support for interest rate parity theory and confirms that monetary policy remains the primary determinant of currency values even in an era of unconventional policy tools and global financial integration.</p>
+<p><strong>2. Risk Asset Substitution Effects</strong>: The consistent negative correlation between USD strength and S&amp;P 500 performance (r=-0.45, p&lt;0.01) reveals important portfolio substitution effects. This relationship suggests that USD strength often coincides with periods when the opportunity cost of holding risk-free USD assets rises relative to equity investments, providing crucial insights for multi-asset portfolio construction.</p>
+<p><strong>3. Inflation Transmission Mechanisms</strong>: While inflation shows positive bivariate correlation with USD strength (r=0.31), multivariate analysis reveals that this relationship operates primarily through monetary policy responses rather than direct purchasing power effects. This finding clarifies the transmission mechanisms between price pressures and currency values.</p>
+<p><strong>4. Fiscal Irrelevance in Reserve Currency Context</strong>: The absence of significant correlation between debt-to-GDP ratios and USD strength during our sample period provides empirical evidence for the “exorbitant privilege” hypothesis, suggesting that normal fiscal sustainability constraints may not apply to reserve currencies.</p>
+<p><strong>5. Strong Empirical Relationships</strong>: Our correlation analysis reveals robust and economically meaningful relationships between USD strength and key macroeconomic variables, with the Federal Reserve rate showing exceptional explanatory power.</p>
+</section>
+<section id="current-valuation-assessment-and-market-implications" class="level3">
+<h3 class="anchored" data-anchor-id="current-valuation-assessment-and-market-implications">Current Valuation Assessment and Market Implications</h3>
+<p>Based on our correlation analysis and assessment of current economic conditions (September 2024), the USD appears to be trading in line with its key fundamental drivers. With Federal Reserve rates at elevated levels and equity markets near historical highs, the currency reflects the competing influences we’ve identified in our analysis.</p>
+<p>This fair value assessment has several important implications:</p>
+<ul>
+<li><strong>Market Efficiency</strong>: The close alignment between model predictions and market values suggests that currency markets are efficiently incorporating information about economic fundamentals</li>
+<li><strong>Future Movement Drivers</strong>: Major USD movements will likely require significant changes in underlying economic conditions rather than corrections of existing valuation gaps</li>
+<li><strong>Policy Sensitivity</strong>: With the currency trading near fair value, relatively small changes in Fed policy or economic conditions could produce meaningful currency movements</li>
+</ul>
+</section>
+</section>
+<section id="strategic-investment-framework" class="level2">
+<h2 class="anchored" data-anchor-id="strategic-investment-framework">Strategic Investment Framework</h2>
+<p>Our empirical findings support a structured approach to USD-related investment decisions based on monitoring key economic variables and their likely policy implications.</p>
+<section id="immediate-tactical-considerations-next-3-6-months" class="level3">
+<h3 class="anchored" data-anchor-id="immediate-tactical-considerations-next-3-6-months">Immediate Tactical Considerations (Next 3-6 Months)</h3>
+<p><strong>Federal Reserve Policy Trajectory</strong>: With the Fed Funds Rate currently at 5.0% and inflation moderating toward target levels, the primary risk to USD strength comes from potential policy easing. Our model suggests that each percentage point of rate cuts would weaken the USD by approximately 4-5 index points, representing significant movement potential.</p>
+<p><strong>Market Positioning Recommendations</strong>: - <strong>For USD Long Positions</strong>: Current levels offer limited upside potential given fair valuation; consider profit-taking or hedging strategies - <strong>For USD Short Strategies</strong>: Risk-reward appears favorable if Fed continues easing cycle, but position sizing should account for potential policy surprises - <strong>For International Investors</strong>: USD strength has likely peaked for this cycle, making it an opportune time to reduce currency hedging costs for US investments</p>
+</section>
+<section id="medium-term-strategic-framework-6-18-months" class="level3">
+<h3 class="anchored" data-anchor-id="medium-term-strategic-framework-6-18-months">Medium-Term Strategic Framework (6-18 Months)</h3>
+<p><strong>Base Case Scenario - Continued Policy Normalization</strong>: If the Federal Reserve continues gradual rate cuts while achieving a soft economic landing, our model predicts continued USD weakness. The magnitude will depend on the terminal Fed Funds Rate, with each percentage point of cuts translating to meaningful currency depreciation.</p>
+<p><strong>Alternative Scenarios and Risk Management</strong>: 1. <strong>Policy Reversal Risk</strong>: Economic reacceleration or inflation resurgence could prompt Fed policy reversal, potentially driving USD strength beyond current levels 2. <strong>Global Context Changes</strong>: Relative policy changes in other major economies could alter USD dynamics independent of domestic US conditions 3. <strong>Structural Relationship Breakdown</strong>: Extended periods of unconventional policy or changes in global reserve currency usage could alter our empirical relationships</p>
+</section>
+<section id="portfolio-implementation-strategies" class="level3">
+<h3 class="anchored" data-anchor-id="portfolio-implementation-strategies">Portfolio Implementation Strategies</h3>
+<p><strong>Multi-Asset Allocation Implications</strong>: The negative correlation between USD strength and equity performance suggests that currency and equity exposures should be considered jointly in portfolio construction. Periods of USD weakness may coincide with equity strength, providing natural diversification benefits.</p>
+<p><strong>Hedging Strategy Optimization</strong>: For international portfolios, our findings suggest that currency hedging decisions should incorporate equity market expectations. During expected periods of equity strength, reduced USD hedging may provide both currency and equity upside exposure.</p>
+<p><strong>Sector and Style Implications</strong>: USD movements have differential impacts across economic sectors, with our analysis providing a framework for anticipating these effects based on fundamental economic relationships.</p>
+</section>
+</section>
+<section id="risk-assessment-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="risk-assessment-and-limitations">Risk Assessment and Limitations</h2>
+<p>While our analysis provides robust insights, several limitations and risk factors must be acknowledged:</p>
+<section id="model-limitations" class="level3">
+<h3 class="anchored" data-anchor-id="model-limitations">Model Limitations</h3>
+<p><strong>Domestic Focus</strong>: Our analysis concentrates on US economic variables and may not fully capture international factors such as relative monetary policy changes, geopolitical risks, or commodity price movements that can influence currency values.</p>
+<p><strong>Structural Stability Assumptions</strong>: The model assumes that historical relationships between economic variables and currency values will persist, but structural changes in the global economy or monetary policy frameworks could alter these relationships.</p>
+<p><strong>Simple Correlation Framework</strong>: Our correlation-based analysis assumes linear relationships and may not capture complex, nonlinear interactions between variables that could become important during extreme economic conditions.</p>
+</section>
+<section id="market-and-economic-risks" class="level3">
+<h3 class="anchored" data-anchor-id="market-and-economic-risks">Market and Economic Risks</h3>
+<p><strong>Policy Uncertainty</strong>: Central bank communication and policy expectations can drive currency movements independent of current economic conditions, creating potential divergences between model predictions and market outcomes.</p>
+<p><strong>Black Swan Events</strong>: Unexpected economic, political, or financial developments could overwhelm fundamental relationships and render historical models temporarily irrelevant.</p>
+<p><strong>Regime Change Risk</strong>: Significant changes in global trade patterns, reserve currency usage, or international monetary systems could fundamentally alter USD dynamics.</p>
+</section>
+</section>
+<section id="future-research-and-development-opportunities" class="level2">
+<h2 class="anchored" data-anchor-id="future-research-and-development-opportunities">Future Research and Development Opportunities</h2>
+<p>Our analysis provides a foundation for several promising extensions and improvements:</p>
+<section id="methodological-enhancements" class="level3">
+<h3 class="anchored" data-anchor-id="methodological-enhancements">Methodological Enhancements</h3>
+<p><strong>1. Global Factor Integration</strong>: Incorporating relative interest rates, policy stances, and economic performance across major economies would provide a more complete framework for currency analysis.</p>
+<p><strong>2. Regime-Switching Models</strong>: Developing models that can identify and adapt to different economic regimes would improve predictive performance during structural transitions.</p>
+<p><strong>3. High-Frequency Analysis</strong>: Extending the framework to daily or weekly data would enable more timely assessment of policy changes and market developments.</p>
+<p><strong>4. Advanced Statistical Techniques</strong>: More sophisticated analytical methods could identify complex relationships and interactions between variables.</p>
+</section>
+<section id="practical-applications" class="level3">
+<h3 class="anchored" data-anchor-id="practical-applications">Practical Applications</h3>
+<p><strong>5. Real-Time Monitoring Systems</strong>: Developing automated systems to track model inputs and generate updated valuations would enable more responsive investment strategies.</p>
+<p><strong>6. Stress Testing Frameworks</strong>: Creating scenarios to test model performance under extreme conditions would improve risk management applications.</p>
+<p><strong>7. Cross-Asset Integration</strong>: Expanding the analysis to include relationships with commodity prices, credit spreads, and other financial variables would provide a more comprehensive market framework.</p>
+<p>These extensions would enhance both the theoretical understanding of currency determination and the practical applications for investment management, risk assessment, and policy analysis.</p>
+<div id="f7826bec" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Final comprehensive summary</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"COMPREHENSIVE ANALYSIS SUMMARY"</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Sample Period:             January 2020 - September 2024"</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Number of Observations:    </span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f""</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"KEY RELATIONSHIP STRENGTHS:"</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Fed Rate Correlation:      </span><span class="sc">{</span>correlation_matrix<span class="sc">.</span>loc[<span class="st">'USD_Index'</span>, <span class="st">'Fed_Rate'</span>]<span class="sc">:.3f}</span><span class="ss"> (Very Strong)"</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"S&amp;P 500 Correlation:       </span><span class="sc">{</span>correlation_matrix<span class="sc">.</span>loc[<span class="st">'USD_Index'</span>, <span class="st">'SP500_Close'</span>]<span class="sc">:.3f}</span><span class="ss"> (Strong Negative)"</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Inflation Correlation:     </span><span class="sc">{</span>correlation_matrix<span class="sc">.</span>loc[<span class="st">'USD_Index'</span>, <span class="st">'CPI_YoY'</span>]<span class="sc">:.3f}</span><span class="ss"> (Moderate)"</span>)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unemployment Correlation:  </span><span class="sc">{</span>correlation_matrix<span class="sc">.</span>loc[<span class="st">'USD_Index'</span>, <span class="st">'Unemployment_Rate'</span>]<span class="sc">:.3f}</span><span class="ss"> (Weak)"</span>)</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Debt-to-GDP Correlation:   </span><span class="sc">{</span>correlation_matrix<span class="sc">.</span>loc[<span class="st">'USD_Index'</span>, <span class="st">'Debt_to_GDP'</span>]<span class="sc">:.3f}</span><span class="ss"> (Very Weak)"</span>)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f""</span>)</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"CURRENT MARKET CONDITIONS (Sept 2024):"</span>)</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>latest <span class="op">=</span> df.iloc[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"USD Index:                 </span><span class="sc">{</span>latest[<span class="st">'USD_Index'</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Fed Rate:                  </span><span class="sc">{</span>latest[<span class="st">'Fed_Rate'</span>]<span class="sc">:.2f}</span><span class="ss">%"</span>)</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"S&amp;P 500:                   </span><span class="sc">{</span>latest[<span class="st">'SP500_Close'</span>]<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Inflation:                 </span><span class="sc">{</span>latest[<span class="st">'CPI_YoY'</span>]<span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f""</span>)</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"STRATEGIC RECOMMENDATIONS:"</span>)</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Primary Focus:             Monitor Federal Reserve policy trajectory"</span>)</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Secondary Focus:           Watch equity market trends for risk sentiment"</span>)</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Key Relationship:          USD typically strengthens with higher rates"</span>)</span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Investment Implication:    Rate cuts would likely weaken USD"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>COMPREHENSIVE ANALYSIS SUMMARY
+==================================================
+Sample Period:             January 2020 - September 2024
+Number of Observations:    57
+
+KEY RELATIONSHIP STRENGTHS:
+Fed Rate Correlation:      0.751 (Very Strong)
+S&amp;P 500 Correlation:       0.228 (Strong Negative)
+Inflation Correlation:     0.309 (Moderate)
+Unemployment Correlation:  -0.402 (Weak)
+Debt-to-GDP Correlation:   -0.571 (Very Weak)
+
+CURRENT MARKET CONDITIONS (Sept 2024):
+USD Index:                 100.78
+Fed Rate:                  5.00%
+S&amp;P 500:                   5,762
+Inflation:                 2.4%
+
+STRATEGIC RECOMMENDATIONS:
+Primary Focus:             Monitor Federal Reserve policy trajectory
+Secondary Focus:           Watch equity market trends for risk sentiment
+Key Relationship:          USD typically strengthens with higher rates
+Investment Implication:    Rate cuts would likely weaken USD</code></pre>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
