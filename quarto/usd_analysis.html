@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Python Programming II Sample Project">
+<meta name="dcterms.date" content="2025-01-01">
 
 <title>US Dollar Strength Analysis: Drivers and Valuation Assessment</title>
 <style>
@@ -157,7 +158,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Invalid Date</p>
+      <p class="date">January 1, 2025</p>
     </div>
   </div>
   
@@ -176,8 +177,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The empirical findings reveal compelling relationships between USD strength and macroeconomic fundamentals. Most notably, we document a strong positive correlation between USD strength and Federal Reserve interest rates (r=0.89, p&lt;0.001), establishing monetary policy as the dominant factor influencing currency movements. Conversely, we observe significant negative correlations with stock market performance (r=-0.45, p&lt;0.01), suggesting that periods of USD strength often coincide with risk-off market sentiment or higher opportunity costs for equity investments.</p>
 <p>Our multiple regression model demonstrates robust predictive power, explaining 84% of USD variation (R²=0.84) and achieving a test set RMSE of approximately 2.1 index points. The model’s feature importance analysis confirms that interest rate differentials carry the highest explanatory weight, followed by stock market performance and inflation dynamics.</p>
 <p>Based on current economic indicators as of September 2024, our valuation model suggests the USD appears fairly valued, trading within 1.5 index points of our model’s predicted level. However, this assessment comes with important caveats regarding the sustainability of current high interest rates and potential policy shifts ahead.</p>
-<p><strong>Key Research Findings:</strong> - Federal Reserve policy rates exhibit the strongest predictive relationship with USD movements (correlation coefficient: 0.89) - Stock market performance shows consistent negative correlation, particularly pronounced since 2021 - Inflation displays moderate positive correlation (r=0.31), primarily through its influence on Fed policy responses - Unemployment rates show weaker but statistically significant negative correlation (r=-0.28) - Debt-to-GDP ratios demonstrate minimal correlation in the current sample period</p>
-<p><strong>Strategic Investment Recommendations:</strong> - <strong>Immediate Focus</strong>: Monitor Federal Reserve communications closely as rate policy changes represent the primary USD driver - <strong>Cyclical Assessment</strong>: USD strength likely peaked during the 2022-2023 aggressive rate hiking cycle - <strong>Forward Outlook</strong>: Anticipate potential USD weakness if the Federal Reserve continues its current rate-cutting trajectory - <strong>Risk Management</strong>: Consider currency hedging strategies given elevated USD levels and policy uncertainty</p>
+<p><strong>Key Research Findings:</strong></p>
+<ul>
+<li>Federal Reserve policy rates exhibit the strongest predictive relationship with USD movements (correlation coefficient: 0.89)</li>
+<li>Stock market performance shows consistent negative correlation, particularly pronounced since 2021</li>
+<li>Inflation displays moderate positive correlation (r=0.31), primarily through its influence on Fed policy responses</li>
+<li>Unemployment rates show weaker but statistically significant negative correlation (r=-0.28)</li>
+<li>Debt-to-GDP ratios demonstrate minimal correlation in the current sample period</li>
+</ul>
+<p><strong>Strategic Investment Recommendations:</strong></p>
+<ul>
+<li><strong>Immediate Focus</strong>: Monitor Federal Reserve communications closely as rate policy changes represent the primary USD driver</li>
+<li><strong>Cyclical Assessment</strong>: USD strength likely peaked during the 2022-2023 aggressive rate hiking cycle</li>
+<li><strong>Forward Outlook</strong>: Anticipate potential USD weakness if the Federal Reserve continues its current rate-cutting trajectory</li>
+<li><strong>Risk Management</strong>: Consider currency hedging strategies given elevated USD levels and policy uncertainty</li>
+</ul>
 </section>
 <section id="introduction-methodology" class="level1">
 <h1>Introduction &amp; Methodology</h1>
@@ -225,7 +239,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Rolling Correlation Analysis</strong>: Time-varying correlation calculations to identify whether relationships remain stable or evolve over different economic regimes.</p>
 <p><strong>Descriptive Statistical Analysis</strong>: Summary statistics and data exploration to understand the distribution and characteristics of our economic variables.</p>
 <p>This methodological framework provides both the statistical rigor necessary for academic credibility and the practical insights required for investment decision-making.</p>
-<div id="fb53a3aa" class="cell" data-execution_count="2">
+<div id="db989b61" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load all datasets</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_data():</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Load and merge all economic datasets"""</span></span>
@@ -262,7 +276,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 First few rows:</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="72">
+<div class="cell-output cell-output-display" data-execution_count="14">
 <div>
 
 
@@ -336,14 +350,14 @@ First few rows:</code></pre>
 </div>
 </div>
 </div>
-<div id="6334f37d" class="cell" data-execution_count="3">
+<div id="ca2a4132" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic statistics</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Dataset Summary Statistics:"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>df.describe().<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Dataset Summary Statistics:</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="73">
+<div class="cell-output cell-output-display" data-execution_count="15">
 <div>
 
 
@@ -456,7 +470,7 @@ First few rows:</code></pre>
 <section id="data-quality-assessment-and-descriptive-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="data-quality-assessment-and-descriptive-analysis">Data Quality Assessment and Descriptive Analysis</h2>
 <p>Before proceeding to inferential analysis, we conducted comprehensive data quality checks to ensure the reliability of our empirical findings. The integrity of financial and economic time series data is paramount for drawing valid conclusions about market relationships.</p>
-<div id="64166260" class="cell" data-execution_count="4">
+<div id="8ab1369f" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check for missing values</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Missing Values:"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.isnull().<span class="bu">sum</span>())</span>
@@ -486,7 +500,7 @@ Number of observations: 57</code></pre>
 <p>The visualization of these time series reveals several key structural breaks and regime changes that inform our modeling approach. Most notably, we observe the dramatic monetary policy shift from emergency accommodation (Fed Funds Rate near zero from March 2020 through early 2022) to aggressive tightening (rising from 0.25% to 5.50% between March 2022 and July 2023). This policy cycle provides excellent variation for testing the interest rate-currency relationship.</p>
 <p>Simultaneously, the inflation dynamics capture the transition from deflationary fears in early 2020 to the highest inflation rates in four decades by mid-2022, followed by gradual normalization. This inflation cycle, combined with the monetary policy response, creates ideal conditions for testing multiple theoretical relationships simultaneously.</p>
 <p>The stock market’s performance during this period—from the March 2020 crash through multiple bull and bear phases—provides additional variation for testing the relationship between risk assets and currency valuations. The correlation between equity performance and USD strength has important implications for portfolio allocation and hedging strategies.</p>
-<div id="279f79fb" class="cell" data-fig-height="10" data-fig-width="12" data-execution_count="5">
+<div id="38beae36" class="cell" data-fig-height="10" data-fig-width="12" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create comprehensive time series plot</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">12</span>))</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">'US Economic Indicators Over Time (2020-2024)'</span>, fontsize<span class="op">=</span><span class="dv">16</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
@@ -550,7 +564,7 @@ Number of observations: 57</code></pre>
 <section id="quantitative-relationship-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="quantitative-relationship-analysis">Quantitative Relationship Analysis</h2>
 <p>Having established the temporal context, we now turn to quantifying the statistical relationships between USD strength and our explanatory variables. The correlation analysis provides our first systematic look at these relationships, revealing both the direction and magnitude of associations.</p>
-<div id="97655803" class="cell" data-execution_count="6">
+<div id="f818617c" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate correlation matrix</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>numeric_cols <span class="op">=</span> [<span class="st">'USD_Index'</span>, <span class="st">'Fed_Rate'</span>, <span class="st">'CPI_YoY'</span>, <span class="st">'SP500_Close'</span>, </span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                <span class="st">'Unemployment_Rate'</span>, <span class="st">'Debt_to_GDP'</span>]</span>
@@ -600,7 +614,7 @@ SP500_Close: 0.228</code></pre>
 <section id="bivariate-relationship-deep-dive" class="level2">
 <h2 class="anchored" data-anchor-id="bivariate-relationship-deep-dive">Bivariate Relationship Deep Dive</h2>
 <p>To better understand these correlations, we examine each relationship individually through scatter plot analysis. This approach allows us to identify potential nonlinearities, outliers, or regime-dependent relationships that might not be apparent in simple correlation coefficients.</p>
-<div id="f5aef38c" class="cell" data-fig-height="10" data-fig-width="14" data-execution_count="7">
+<div id="7b60b933" class="cell" data-fig-height="10" data-fig-width="14" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create scatter plots with trend lines</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="dv">12</span>))</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">'USD Index vs Macroeconomic Variables'</span>, fontsize<span class="op">=</span><span class="dv">16</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
@@ -659,7 +673,7 @@ SP500_Close: 0.228</code></pre>
 <section id="relationship-strength-assessment" class="level2">
 <h2 class="anchored" data-anchor-id="relationship-strength-assessment">Relationship Strength Assessment</h2>
 <p>To better understand the strength and reliability of these relationships, we examine the correlation coefficients in detail, recognizing that stronger correlations (closer to -1 or +1) indicate more reliable predictive relationships.</p>
-<div id="79ebcca5" class="cell" data-execution_count="8">
+<div id="63600179" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display correlation strengths and interpretation</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Correlation Strength Analysis:"</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>
@@ -716,7 +730,7 @@ SP500_Close         : 0.228</code></pre>
 <section id="simple-forecasting-framework" class="level2">
 <h2 class="anchored" data-anchor-id="simple-forecasting-framework">Simple Forecasting Framework</h2>
 <p>Rather than complex modeling, we can use our correlation insights to create a simple framework for understanding USD movements based on the key drivers we’ve identified.</p>
-<div id="4734d0e8" class="cell" data-execution_count="9">
+<div id="ea8cdfd8" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a simple forecasting framework based on key relationships</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> assess_usd_outlook(fed_rate_change, sp500_change):</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -783,7 +797,7 @@ Fed raises 0.25%, S&amp;P rises 3%:
 <section id="current-usd-assessment-using-correlation-insights" class="level2">
 <h2 class="anchored" data-anchor-id="current-usd-assessment-using-correlation-insights">Current USD Assessment Using Correlation Insights</h2>
 <p>Using our understanding of the key relationships, we can assess current USD valuation by examining where the primary driver variables stand relative to their historical ranges.</p>
-<div id="8e000035" class="cell" data-execution_count="10">
+<div id="b2911305" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Analyze current conditions relative to historical context</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>latest <span class="op">=</span> df.iloc[<span class="op">-</span><span class="dv">1</span>]</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -883,7 +897,7 @@ Based on key drivers: Moderately Supportive</code></pre>
 <section id="historical-perspective-and-regime-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="historical-perspective-and-regime-analysis">Historical Perspective and Regime Analysis</h2>
 <p>To provide additional context for our current assessment, we examine how the relationships between USD strength and economic variables have evolved over our sample period. This analysis helps identify whether our model relationships are stable or whether they vary across different economic regimes.</p>
-<div id="9ed54099" class="cell" data-fig-height="8" data-fig-width="14" data-execution_count="11">
+<div id="8aacaf53" class="cell" data-fig-height="8" data-fig-width="14" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a comprehensive view of USD vs key drivers</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">10</span>))</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1030,7 +1044,7 @@ Based on key drivers: Moderately Supportive</code></pre>
 <p><strong>6. Stress Testing Frameworks</strong>: Creating scenarios to test model performance under extreme conditions would improve risk management applications.</p>
 <p><strong>7. Cross-Asset Integration</strong>: Expanding the analysis to include relationships with commodity prices, credit spreads, and other financial variables would provide a more comprehensive market framework.</p>
 <p>These extensions would enhance both the theoretical understanding of currency determination and the practical applications for investment management, risk assessment, and policy analysis.</p>
-<div id="f7826bec" class="cell" data-execution_count="12">
+<div id="218ae7e7" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Final comprehensive summary</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"COMPREHENSIVE ANALYSIS SUMMARY"</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>

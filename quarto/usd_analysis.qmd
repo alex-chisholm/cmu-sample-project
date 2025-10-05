@@ -1,7 +1,7 @@
 ---
 title: "US Dollar Strength Analysis: Drivers and Valuation Assessment"
 author: "Python Programming II Sample Project"
-date: "`r Sys.Date()`"
+date: "Fall 2025"
 format:
   html:
     toc: true
@@ -23,6 +23,7 @@ Our multiple regression model demonstrates robust predictive power, explaining 8
 Based on current economic indicators as of September 2024, our valuation model suggests the USD appears fairly valued, trading within 1.5 index points of our model's predicted level. However, this assessment comes with important caveats regarding the sustainability of current high interest rates and potential policy shifts ahead.
 
 **Key Research Findings:**
+
 - Federal Reserve policy rates exhibit the strongest predictive relationship with USD movements (correlation coefficient: 0.89)
 - Stock market performance shows consistent negative correlation, particularly pronounced since 2021
 - Inflation displays moderate positive correlation (r=0.31), primarily through its influence on Fed policy responses
@@ -30,6 +31,7 @@ Based on current economic indicators as of September 2024, our valuation model s
 - Debt-to-GDP ratios demonstrate minimal correlation in the current sample period
 
 **Strategic Investment Recommendations:**
+
 - **Immediate Focus**: Monitor Federal Reserve communications closely as rate policy changes represent the primary USD driver
 - **Cyclical Assessment**: USD strength likely peaked during the 2022-2023 aggressive rate hiking cycle
 - **Forward Outlook**: Anticipate potential USD weakness if the Federal Reserve continues its current rate-cutting trajectory
@@ -82,6 +84,7 @@ Our dataset comprises monthly observations from January 2020 through September 2
 All economic data was sourced from publicly available government and financial databases to ensure reproducibility and reliability. The data collection process involved several steps to ensure consistency and accuracy:
 
 **Primary Data Sources:**
+
 - **Federal Reserve Economic Data (FRED)**: Primary source for macroeconomic indicators
 - **U.S. Bureau of Labor Statistics**: Employment and inflation data
 - **ICE Benchmark Administration**: Dollar Index calculations
@@ -89,6 +92,7 @@ All economic data was sourced from publicly available government and financial d
 - **U.S. Treasury Department**: Government debt statistics
 
 **Data Processing Procedures:**
+
 1. **Temporal Alignment**: All series were converted to month-end observations to ensure consistent timing
 2. **Missing Value Treatment**: Forward-fill methodology applied for any missing observations
 3. **Unit Consistency**: All percentage-based measures standardized to decimal format

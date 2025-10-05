@@ -128,10 +128,6 @@ Note: The page lengths are provided for general guidance. The quality of your wo
 - Data requiring special permissions or licenses
 - Any data that cannot be shared with the instructor
 
-## Submission Guidelines
-
-Coming soon
-
 ## Resources & Support
 
 ### Getting Help
